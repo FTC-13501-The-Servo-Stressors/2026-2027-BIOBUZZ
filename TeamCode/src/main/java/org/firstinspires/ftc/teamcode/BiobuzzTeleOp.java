@@ -73,8 +73,8 @@ public class BiobuzzTeleOp extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1210;
-    public final int LAUNCHER_MIN_VELOCITY = 1170;
+    public final int LAUNCHER_TARGET_VELOCITY = 1260;
+    public final int LAUNCHER_MIN_VELOCITY = 1220;
 
 
     /*

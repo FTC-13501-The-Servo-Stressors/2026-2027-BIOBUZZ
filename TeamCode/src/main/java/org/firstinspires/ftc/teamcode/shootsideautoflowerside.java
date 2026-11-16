@@ -160,7 +160,7 @@ public class shootsideautoflowerside extends OpMode
     @Override
     public void start() {
         autoTimer.reset();
-        launcher.setVelocity(1220);
+        launcher.setVelocity(1260);
         try {
             Thread.sleep(1250);
         } catch (InterruptedException e) {
@@ -262,7 +262,7 @@ public class shootsideautoflowerside extends OpMode
         rightfrontDrive.setPower(-DRIVE_SPEED);
         rightbackDrive.setPower(DRIVE_SPEED);
         try {
-            Thread.sleep(666);
+            Thread.sleep(530);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

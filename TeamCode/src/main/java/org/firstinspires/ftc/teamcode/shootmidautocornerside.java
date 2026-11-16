@@ -44,7 +44,7 @@ public class shootmidautocornerside extends OpMode
     final double ENCODER_TICKS_PER_REV = 537.7;
     final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
     final double TRACK_WIDTH_MM = 402;
-    final double drift_constant = .9575;
+    final double drift_constant = .96;
 
     // Create a variable to set to the intake.
     double intakePower = 0;
@@ -159,7 +159,7 @@ public class shootmidautocornerside extends OpMode
     @Override
     public void start() {
         autoTimer.reset();
-        launcher.setVelocity(1220);
+        launcher.setVelocity(1260);
         try {
             Thread.sleep(1850);
         } catch (InterruptedException e) {
@@ -270,7 +270,7 @@ public class shootmidautocornerside extends OpMode
         rightfrontDrive.setPower(-DRIVE_SPEED);
         rightbackDrive.setPower(DRIVE_SPEED);
         try {
-            Thread.sleep(725);
+            Thread.sleep(585);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

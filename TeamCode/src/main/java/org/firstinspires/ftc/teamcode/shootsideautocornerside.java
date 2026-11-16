@@ -160,7 +160,7 @@ public class shootsideautocornerside extends OpMode
     @Override
     public void start() {
         autoTimer.reset();
-        launcher.setVelocity(1220);
+        launcher.setVelocity(1260);
         try {
             Thread.sleep(1250);
         } catch (InterruptedException e) {
