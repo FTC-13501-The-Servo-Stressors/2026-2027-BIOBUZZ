@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous (name="dont use midauto", group="StarterBot")
+@Autonomous (name="cornerside midauto", group="StarterBot")
 public class shootmidautocornerside extends OpMode
 {
 
@@ -44,7 +44,7 @@ public class shootmidautocornerside extends OpMode
     final double ENCODER_TICKS_PER_REV = 537.7;
     final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
     final double TRACK_WIDTH_MM = 402;
-    final double drift_constant = .96;
+    final double drift_constant = 1;
 
     // Create a variable to set to the intake.
     double intakePower = 0;
@@ -247,30 +247,84 @@ public class shootmidautocornerside extends OpMode
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+        leftfrontDrive.setPower(.015);
+        leftbackDrive.setPower(-.015*drift_constant);
+        rightfrontDrive.setPower(-.015);
+        rightbackDrive.setPower(.015);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        leftfrontDrive.setPower(.045);
+        leftbackDrive.setPower(-.045*drift_constant);
+        rightfrontDrive.setPower(-.045);
+        rightbackDrive.setPower(.045);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        leftfrontDrive.setPower(-.09);
+        leftbackDrive.setPower(-.09*drift_constant);
+        rightfrontDrive.setPower(-.09);
+        rightbackDrive.setPower(-.09);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        leftfrontDrive.setPower(.1);
+        leftbackDrive.setPower(-.1*drift_constant);
+        rightfrontDrive.setPower(-.1);
+        rightbackDrive.setPower(.1);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        leftfrontDrive.setPower(.25);
+        leftbackDrive.setPower(-.25*drift_constant);
+        rightfrontDrive.setPower(-.25);
+        rightbackDrive.setPower(.25);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        leftfrontDrive.setPower(.35);
+        leftbackDrive.setPower(-.35*drift_constant);
+        rightfrontDrive.setPower(-.35);
+        rightbackDrive.setPower(.35);
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         leftfrontDrive.setPower(DRIVE_SPEED);
         leftbackDrive.setPower(-DRIVE_SPEED*drift_constant);
         rightfrontDrive.setPower(-DRIVE_SPEED);
         rightbackDrive.setPower(DRIVE_SPEED);
         try {
-            Thread.sleep(1125);
+            Thread.sleep(975);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        leftfrontDrive.setPower(-DRIVE_SPEED);
-        leftbackDrive.setPower(-DRIVE_SPEED*drift_constant);
-        rightfrontDrive.setPower(-DRIVE_SPEED);
-        rightbackDrive.setPower(-DRIVE_SPEED);
+        leftfrontDrive.setPower(-.25);
+        leftbackDrive.setPower(-.25*drift_constant);
+        rightfrontDrive.setPower(-.25);
+        rightbackDrive.setPower(-.25);
         try {
-            Thread.sleep(222);
+            Thread.sleep(444);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        leftfrontDrive.setPower(DRIVE_SPEED);
-        leftbackDrive.setPower(-DRIVE_SPEED*drift_constant);
-        rightfrontDrive.setPower(-DRIVE_SPEED);
-        rightbackDrive.setPower(DRIVE_SPEED);
+        leftfrontDrive.setPower(.25);
+        leftbackDrive.setPower(-.25*drift_constant);
+        rightfrontDrive.setPower(-.25);
+        rightbackDrive.setPower(.25);
         try {
-            Thread.sleep(585);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

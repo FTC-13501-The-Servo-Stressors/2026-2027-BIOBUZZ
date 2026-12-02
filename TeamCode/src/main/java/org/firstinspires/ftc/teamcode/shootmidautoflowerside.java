@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous (name="shoot auto thru middle flower side corner", group="StarterBot")
+@Autonomous (name="flowerside midauto", group="StarterBot")
 public class shootmidautoflowerside extends OpMode
 {
 
@@ -44,7 +44,7 @@ public class shootmidautoflowerside extends OpMode
     final double ENCODER_TICKS_PER_REV = 537.7;
     final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
     final double TRACK_WIDTH_MM = 402;
-    final double drift_constant = .96;
+    final double drift_constant = 1;
 
     // Create a variable to set to the intake.
     double intakePower = 0;
@@ -254,23 +254,24 @@ public class shootmidautoflowerside extends OpMode
         try {
             Thread.sleep(1125);
         } catch (InterruptedException e) {
+
             throw new RuntimeException(e);
         }
-        leftfrontDrive.setPower(DRIVE_SPEED);
-        leftbackDrive.setPower(DRIVE_SPEED*drift_constant);
-        rightfrontDrive.setPower(DRIVE_SPEED);
-        rightbackDrive.setPower(DRIVE_SPEED);
+        leftfrontDrive.setPower(.25);
+        leftbackDrive.setPower(.25*drift_constant);
+        rightfrontDrive.setPower(.25);
+        rightbackDrive.setPower(.25);
         try {
-            Thread.sleep(422);
+            Thread.sleep(844);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        leftfrontDrive.setPower(DRIVE_SPEED);
-        leftbackDrive.setPower(-DRIVE_SPEED*drift_constant);
-        rightfrontDrive.setPower(-DRIVE_SPEED);
-        rightbackDrive.setPower(DRIVE_SPEED);
+        leftfrontDrive.setPower(.25);
+        leftbackDrive.setPower(-.25*drift_constant);
+        rightfrontDrive.setPower(-.25);
+        rightbackDrive.setPower(.25);
         try {
-            Thread.sleep(725);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

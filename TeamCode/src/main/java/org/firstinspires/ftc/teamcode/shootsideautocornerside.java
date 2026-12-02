@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous (name="shoot auto thru side corner side corner", group="StarterBot")
+@Autonomous (name="cornerside sideauto", group="StarterBot")
 public class shootsideautocornerside extends OpMode
 {
 
@@ -44,7 +44,7 @@ public class shootsideautocornerside extends OpMode
     final double ENCODER_TICKS_PER_REV = 537.7;
     final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
     final double TRACK_WIDTH_MM = 402;
-    final double drift_constant = .96;
+    final double drift_constant = 1;
 
 
     // Create a variable to set to the intake.
@@ -226,7 +226,7 @@ public class shootsideautocornerside extends OpMode
         rightfrontDrive.setPower(-.3);
         rightbackDrive.setPower(.3);
         try {
-            Thread.sleep(2650);
+            Thread.sleep(2350);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -262,7 +262,7 @@ public class shootsideautocornerside extends OpMode
         rightfrontDrive.setPower(-DRIVE_SPEED);
         rightbackDrive.setPower(DRIVE_SPEED);
         try {
-            Thread.sleep(666);
+            Thread.sleep(650);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
